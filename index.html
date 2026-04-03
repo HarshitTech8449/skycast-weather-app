@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCast | Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mode-dark theme-default">
+  <main class="page">
+    <section class="weather-card">
+      <div class="top-row">
+        <p class="tag">Live Weather</p>
+        <button id="themeToggle" class="theme-toggle" type="button">Light Mode</button>
+      </div>
+
+      <h1>SkyCast</h1>
+      <p class="subtitle">Check real-time weather in seconds.</p>
+
+      <div class="search-row">
+        <input type="text" id="city" list="citySuggestions" placeholder="Enter city name" autocomplete="off">
+        <button id="searchBtn" type="button">Search</button>
+      </div>
+      <datalist id="citySuggestions"></datalist>
+
+      <button id="locationBtn" class="location-btn" type="button">Use My Location</button>
+
+      <section class="history" aria-label="Recent search history">
+        <h3 class="history-title">Recent Searches</h3>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <div id="loader" class="loader hidden" role="status" aria-live="polite" aria-label="Loading weather data">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Loading weather data...</span>
+      </div>
+
+      <article id="weatherResult" class="result hidden" aria-live="polite">
+        <div class="result-head">
+          <h2 id="locationName">City</h2>
+          <img id="weatherIcon" alt="Weather icon">
+        </div>
+
+        <p id="temp" class="temp">--°C</p>
+        <p id="desc" class="desc">Weather details will appear here.</p>
+
+        <div class="metrics">
+          <div class="metric">
+            <span>Feels Like</span>
+            <strong id="feelsLike">--°C</strong>
+          </div>
+          <div class="metric">
+            <span>Humidity</span>
+            <strong id="humidity">--%</strong>
+          </div>
+          <div class="metric">
+            <span>Wind</span>
+            <strong id="wind">-- km/h</strong>
+          </div>
+        </div>
+      </article>
+
+      <section id="forecastSection" class="forecast hidden" aria-live="polite">
+        <h3>5-Day Forecast</h3>
+        <div id="forecastCards" class="forecast-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
